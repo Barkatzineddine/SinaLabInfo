@@ -1,104 +1,203 @@
-import { API_URL } from '../config';
-import React, { useState } from "react";
-import { NavLink } from "react-router-dom";
-import { Link } from "react-scroll"
-import "./Nav.css";
-import drop from "../images/drop.svg";
-import res from "../images/Res.svg";
-import logo from "../images/logowithouttitle.svg"
-export default function Nav() {
-  const [open, Setopen] = useState(false);
+import { useEffect, useRef, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { RESULTS_URL, SIGN_IN_URL } from '../config';
+import { siteInfo } from '../content/siteInfo';
+import logo from '../assets/logo.svg';
+import Icon from './Icon';
 
-  const [open3, Setopen3] = useState(false);
-  const [open4, Setopen4] = useState(false);
-  const [show,Setshow] = useState(false)
-  const opened = () => {
-    Setopen(!open);
-    Setopen4(false);
-    Setopen3(false);
-  };
+// Main menu. Entries with `children` open a dropdown; `href` marks a back-office link.
+const NAV_ITEMS = [
+  { label: 'Accueil', to: '/', end: true },
+  {
+    id: 'patient',
+    label: 'Patient',
+    children: [
+      { label: 'Espace patient', to: '/#espace-patient' },
+      { label: 'Catalogue des analyses', to: '/catalogue' },
+      { label: 'Questions fréquentes', to: '/faq' },
+      { label: 'Mes résultats', href: RESULTS_URL },
+    ],
+  },
+  { label: 'Réservation', to: '/reservation' },
+  {
+    id: 'professionnel',
+    label: 'Professionnel',
+    children: [
+      { label: 'Espace professionnel', to: '/#espace-professionnel' },
+      { label: 'Catalogue des analyses', to: '/catalogue' },
+      { label: 'Accès professionnel', href: SIGN_IN_URL },
+    ],
+  },
+  {
+    id: 'annonces',
+    label: 'Annonces',
+    children: [
+      { label: 'Bilans et forfaits', to: '/offres' },
+      { label: "Offres d'emploi", to: '/recrutement' },
+    ],
+  },
+  { label: 'Publications', to: '/publications' },
+  { label: 'Nous connaître', to: '/connaitre' },
+];
 
-  const opened3 = () => {
-    Setopen3(!open3);
-    Setopen4(false);
-    Setopen(false)
-  };
-  const opened4 = () => {
-    Setopen4(!open4);
-    Setopen3(false);
-    Setopen(false)
-  };
-  const showed = () => {
-    Setshow(!show);
-  };
+const navLinkClass = ({ isActive }) => (isActive ? 'main-nav__link main-nav__link--active' : 'main-nav__link');
+
+// True when one of the dropdown's internal pages is the current page.
+function isMenuActive(children, pathname) {
+  return children.some((child) => child.to && !child.to.includes('#') && pathname.startsWith(child.to));
+}
+
+function SubmenuLink({ item }) {
+  if (item.href) {
+    return (
+      <a className="main-nav__sublink" href={item.href}>
+        {item.label}
+      </a>
+    );
+  }
+  // Hash links point to sections of the home page: no "active" state for them.
+  if (item.to.includes('#')) {
+    return (
+      <Link className="main-nav__sublink" to={item.to}>
+        {item.label}
+      </Link>
+    );
+  }
   return (
-    <div className="nav">
-      <div className="logo"><img alt="" src={logo} style={{width:"60px"}}/></div>
-      <div className={show ? "slide-bar" : "left-nav"}>
-        <div className="nav-link">
-          <ul className="links">
-            <li>
-              <NavLink to="/" style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}}><a >Accueil</a></NavLink>
-            </li>
-            <li>
-              <Link to="contianer-patient" span={true} smooth={true} duration={200} offset={-125} style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}}>Patient</Link>
-              <img src={drop} alt="" className={open ? "down-up" : "down"} onClick={opened} />
-              <ul className={open ? show ? "": "droponeopen" : "dropone"}>
-                <li>
-                <NavLink to="/catalogue" style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}}><a >catalogue des analyses</a></NavLink>
+    <NavLink
+      to={item.to}
+      className={({ isActive }) => (isActive ? 'main-nav__sublink main-nav__sublink--active' : 'main-nav__sublink')}
+    >
+      {item.label}
+    </NavLink>
+  );
+}
+
+export default function Nav() {
+  const location = useLocation();
+  const headerRef = useRef(null);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const [openMenu, setOpenMenu] = useState(null);
+  const [scrolled, setScrolled] = useState(false);
+
+  // Adds a shadow under the sticky header once the page is scrolled.
+  useEffect(() => {
+    const update = () => setScrolled(window.scrollY > 8);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
+  }, []);
+
+  // Close every menu when the route changes (adjusting state during render,
+  // as recommended by React, instead of an effect).
+  const [lastLocationKey, setLastLocationKey] = useState(location.key);
+  if (location.key !== lastLocationKey) {
+    setLastLocationKey(location.key);
+    setMobileOpen(false);
+    setOpenMenu(null);
+  }
+
+  // Close the open dropdown on Escape or on a click outside the header.
+  useEffect(() => {
+    if (!openMenu && !mobileOpen) return undefined;
+
+    function handleKeyDown(event) {
+      if (event.key !== 'Escape') return;
+      if (openMenu) {
+        headerRef.current?.querySelector(`[aria-controls="menu-${openMenu}"]`)?.focus();
+        setOpenMenu(null);
+      } else {
+        // The menu becomes hidden: give focus back to its toggle button.
+        headerRef.current?.querySelector('.site-header__toggle')?.focus();
+        setMobileOpen(false);
+      }
+    }
+    function handlePointerDown(event) {
+      if (!headerRef.current?.contains(event.target)) {
+        setOpenMenu(null);
+        setMobileOpen(false);
+      }
+    }
+
+    document.addEventListener('keydown', handleKeyDown);
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => {
+      document.removeEventListener('keydown', handleKeyDown);
+      document.removeEventListener('pointerdown', handlePointerDown);
+    };
+  }, [openMenu, mobileOpen]);
+
+  // Only one dropdown is marked as current, even when a page is in several menus (catalogue).
+  const activeMenuId = NAV_ITEMS.find((item) => item.children && isMenuActive(item.children, location.pathname))?.id;
+
+  return (
+    <header className={scrolled || mobileOpen ? 'site-header site-header--scrolled' : 'site-header'} ref={headerRef}>
+      <div className="site-header__inner">
+        <Link to="/" className="site-header__brand" aria-label={`${siteInfo.name}, retour à l'accueil`}>
+          <img className="site-header__logo" src={logo} alt="" width="32" height="44" />
+          <span className="site-header__brand-text">
+            <span className="site-header__name">{siteInfo.name}</span>
+            <span className="site-header__tagline">Laboratoire d'analyses</span>
+          </span>
+        </Link>
+
+        <button
+          type="button"
+          className="site-header__toggle"
+          aria-expanded={mobileOpen}
+          aria-controls="navigation-principale"
+          onClick={() => setMobileOpen((open) => !open)}
+        >
+          <Icon name={mobileOpen ? 'close' : 'menu'} size={26} />
+          <span className="visually-hidden">{mobileOpen ? 'Fermer le menu' : 'Ouvrir le menu'}</span>
+        </button>
+
+        <nav
+          id="navigation-principale"
+          className={mobileOpen ? 'main-nav main-nav--open' : 'main-nav'}
+          aria-label="Navigation principale"
+        >
+          <ul className="main-nav__list">
+            {NAV_ITEMS.map((item) =>
+              item.children ? (
+                <li key={item.id} className="main-nav__item main-nav__item--has-menu">
+                  <button
+                    type="button"
+                    className={
+                      activeMenuId === item.id
+                        ? 'main-nav__menu-button main-nav__menu-button--active'
+                        : 'main-nav__menu-button'
+                    }
+                    aria-expanded={openMenu === item.id}
+                    aria-controls={`menu-${item.id}`}
+                    onClick={() => setOpenMenu((current) => (current === item.id ? null : item.id))}
+                  >
+                    {item.label}
+                    <Icon name="chevronDown" size={16} className="main-nav__chevron" />
+                  </button>
+                  <ul id={`menu-${item.id}`} className="main-nav__submenu" hidden={openMenu !== item.id}>
+                    {item.children.map((child) => (
+                      <li key={child.label} className="main-nav__subitem">
+                        <SubmenuLink item={child} />
+                      </li>
+                    ))}
+                  </ul>
                 </li>
-                <li>
-                  <a href={`${API_URL}/results`} >Résultats des analyses</a>
+              ) : (
+                <li key={item.to} className="main-nav__item">
+                  <NavLink to={item.to} end={item.end} className={navLinkClass}>
+                    {item.label}
+                  </NavLink>
                 </li>
-                <li>
-                <NavLink to="/faq" style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}}><a >Faq</a></NavLink>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <NavLink to="/resarvation" style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}}><a >Reservation</a></NavLink>
-            </li>
-            <li>
-            <Link to="contianer-professional" style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}} span={true} smooth={true} duration={200} offset={-125}>
-              <a>Professionnel</a>
-              </Link>
-              <img src={drop} alt="" className={open3 ? "down-up" : "down"} onClick={opened3} />
-              <ul className={open3 ? show? "" :"droponeopen3" : "dropone"}>
-                <li>
-                  <NavLink to="/catalogue" style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}}><a >catalogue des analyses</a></NavLink>
-                </li>
-                <li>
-                  <a href={`${API_URL}/results`}>Résultats des analyses</a>
-                </li>
-              </ul>
-            </li>
-           
-            <li>
-              <a >Annonces</a>
-              <img src={drop} alt="" className={open4 ? "down-up" : "down"} onClick={opened4} />
-              <ul className={open4 ? show? "" :"droponeopen4" : "dropone"}>
-                <li>
-                <NavLink to="/Offres" style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}}><a>Offres</a></NavLink>
-                </li>
-                <li>
-                <NavLink to="/recrutement" style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}}><a>Demandes de recrutements</a></NavLink>
-                </li>
-              </ul>
-            </li>
-            <li>
-              <NavLink to="/publications" style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}}><a >Publications</a></NavLink>
-            </li>
+              ),
+            )}
           </ul>
-        </div>
-        <div>
-          <div className="search-box">
-              
-           
-          </div>
-          
-        </div>
+          <a className="btn btn--primary btn--small main-nav__cta" href={SIGN_IN_URL}>
+            <Icon name="user" size={18} />
+            Espace patient
+          </a>
+        </nav>
       </div>
-      <img alt="" className="slide" src={res} onClick={showed}/>
-    </div>
+    </header>
   );
 }

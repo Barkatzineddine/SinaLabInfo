@@ -1,0 +1,372 @@
+/* Home page sections (components/home/*). */
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding-block: clamp(4rem, 2.5rem + 6vw, 7.5rem) clamp(7rem, 5rem + 6vw, 10rem);
+  background: var(--color-primary-900);
+  color: #fff;
+}
+
+.hero__image {
+  position: absolute;
+  inset: 0;
+  z-index: -2;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 70% 30%;
+}
+
+/* Burgundy overlay: opaque behind the text, lighter on the photo side. */
+.hero::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    linear-gradient(
+      100deg,
+      rgb(40 3 3 / 0.96) 0%,
+      rgb(90 4 4 / 0.9) 40%,
+      rgb(116 6 6 / 0.62) 72%,
+      rgb(116 6 6 / 0.42) 100%
+    ),
+    linear-gradient(0deg, rgb(40 3 3 / 0.35), transparent 40%);
+}
+
+.hero__inner {
+  position: relative;
+}
+
+.hero__quote {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  max-width: 100%;
+  margin: 0 0 1.5rem;
+  padding: 0.4rem 1rem;
+  border: 1px solid rgb(255 255 255 / 0.22);
+  border-radius: var(--radius-pill);
+  background: rgb(255 255 255 / 0.08);
+  color: rgb(255 255 255 / 0.92);
+  font-size: clamp(0.8rem, 0.75rem + 0.2vw, 0.9rem);
+  font-weight: 500;
+}
+
+.hero__title {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  margin: 0 0 1.25rem;
+  color: #fff;
+}
+
+.hero__brand {
+  font-size: clamp(2.75rem, 1.8rem + 4.6vw, 5rem);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.hero__subtitle {
+  font-size: clamp(1.25rem, 1rem + 1.3vw, 2rem);
+  font-weight: 500;
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  color: rgb(255 255 255 / 0.94);
+}
+
+.hero__text {
+  max-width: 52ch;
+  margin-bottom: 2rem;
+  color: rgb(255 255 255 / 0.88);
+  font-size: clamp(1rem, 0.95rem + 0.35vw, 1.175rem);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem;
+}
+
+.hero__highlights {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem 1.75rem;
+  margin: 2.5rem 0 0;
+  padding: 0;
+  list-style: none;
+  color: rgb(255 255 255 / 0.9);
+  font-size: 0.92rem;
+}
+
+.hero__highlights li {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.hero__highlights .icon {
+  color: var(--color-primary-200);
+}
+
+@media (max-width: 599px) {
+  .hero__actions .btn {
+    width: 100%;
+  }
+
+  .hero__highlights {
+    flex-direction: column;
+  }
+}
+
+/* ---------- Quick access (cards overlapping the hero) ---------- */
+.quick-access {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(-5rem, -3rem - 2vw, -3.5rem);
+}
+
+.quick-access__list {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+  gap: clamp(0.85rem, 0.5rem + 1vw, 1.25rem);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (min-width: 1000px) {
+  .quick-access__list {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+.quick-access__item {
+  display: flex;
+}
+
+.quick-access__link {
+  position: relative;
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  gap: 0.45rem;
+  padding: 1.5rem 1.5rem 1.35rem;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-lg);
+  background: var(--color-surface);
+  box-shadow: var(--shadow-lg);
+  color: var(--color-text);
+  text-decoration: none;
+  transition:
+    transform 0.25s var(--ease),
+    border-color 0.25s var(--ease);
+}
+
+.quick-access__link:hover {
+  transform: translateY(-4px);
+  border-color: var(--color-primary-200);
+  color: var(--color-text);
+}
+
+.quick-access__link .icon-badge {
+  margin-bottom: 0.5rem;
+}
+
+.quick-access__title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
+
+.quick-access__text {
+  padding-right: 1.5rem;
+  color: var(--color-text-muted);
+  font-size: 0.9rem;
+  line-height: 1.55;
+}
+
+.quick-access__arrow {
+  position: absolute;
+  top: 1.6rem;
+  right: 1.4rem;
+  color: var(--color-primary);
+  transition: transform 0.2s var(--ease);
+}
+
+.quick-access__link:hover .quick-access__arrow {
+  transform: translateX(4px);
+}
+
+/* ---------- Patient / professional areas ---------- */
+.espace--espace-professionnel {
+  background: var(--color-tint);
+}
+
+.espace__inner {
+  display: grid;
+  gap: clamp(2rem, 1rem + 4vw, 5rem);
+  align-items: center;
+}
+
+@media (min-width: 900px) {
+  .espace__inner {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .espace--espace-professionnel .espace__media {
+    order: 2;
+  }
+}
+
+.espace__media {
+  position: relative;
+  padding: 0 1.25rem 1.25rem 0;
+}
+
+/* Offset tinted block behind the photo. */
+.espace__media::before {
+  content: '';
+  position: absolute;
+  inset: 1.25rem 0 0 1.25rem;
+  border-radius: var(--radius-xl);
+  background: var(--color-primary-100);
+}
+
+.espace--espace-professionnel .espace__media::before {
+  background: #fff;
+  border: 1px solid var(--color-primary-100);
+}
+
+.espace__image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.espace__text {
+  color: var(--color-text-muted);
+  font-size: var(--fs-lg);
+}
+
+.espace__content .check-list {
+  margin-top: 1.5rem;
+}
+
+.espace__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  margin-top: 2rem;
+}
+
+/* ---------- Reservation teaser ---------- */
+.reservation-teaser__card {
+  padding: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
+}
+
+.reservation-teaser .card__title {
+  font-size: 1.25rem;
+}
+
+/* ---------- Specialities ---------- */
+.specialites__card .card__title {
+  font-size: 1.05rem;
+}
+
+.specialites__card .card__text {
+  font-size: 0.9rem;
+}
+
+/* ---------- Tip of the day ---------- */
+.conseil {
+  padding-block: clamp(2.75rem, 2rem + 3vw, 4rem);
+  background:
+    radial-gradient(circle at 8% 120%, rgb(255 255 255 / 0.1), transparent 35%),
+    linear-gradient(120deg, var(--color-primary-700), var(--color-primary) 55%, var(--color-primary-500));
+  color: #fff;
+}
+
+.conseil__inner {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 1rem + 2vw, 2.5rem);
+}
+
+.conseil__icon {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  border: 1px solid rgb(255 255 255 / 0.25);
+  border-radius: 50%;
+  background: rgb(255 255 255 / 0.1);
+}
+
+.conseil__title {
+  margin: 0 0 0.4rem;
+  color: rgb(255 255 255 / 0.85);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.conseil__text {
+  max-width: 70ch;
+  margin: 0;
+  font-size: clamp(1.1rem, 1rem + 0.5vw, 1.4rem);
+  font-weight: 500;
+  line-height: 1.5;
+}
+
+@media (max-width: 599px) {
+  .conseil__inner {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .conseil__icon {
+    width: 60px;
+    height: 60px;
+  }
+}
+
+/* ---------- Contact cards ---------- */
+.contact-card .card__text {
+  overflow-wrap: anywhere;
+}
+
+/* Phones: compact horizontal shortcut cards (icon on the left). */
+@media (max-width: 599px) {
+  .quick-access__link {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 1rem;
+    row-gap: 0.15rem;
+    padding: 1.1rem 1.25rem;
+  }
+
+  .quick-access__link .icon-badge {
+    grid-row: span 2;
+    width: 46px;
+    height: 46px;
+    margin: 0;
+  }
+
+  .quick-access__arrow {
+    display: none;
+  }
+
+  .quick-access__text {
+    padding-right: 0;
+  }
+}

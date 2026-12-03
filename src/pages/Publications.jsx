@@ -1,156 +1,78 @@
-import { API_URL } from '../config';
-import React, { useState,useEffect } from 'react'
-import './Publications.css'
-import Backpub from '../components/Backpub'
-import Nav from '../components/Nav'
-import Mainpubs from '../components/Mainpubs'
-import Pubcon from '../components/Pubcon'
-import Footer from '../components/Footer'
+import Icon from '../components/Icon';
+import PageHeader from '../components/PageHeader';
+import PageMeta from '../components/PageMeta';
+import PublicationCard from '../components/PublicationCard';
+import { PublicationSkeletons } from '../components/Skeletons';
+import StateMessage from '../components/StateMessage';
+import usePublications from '../hooks/usePublications';
+import '../styles/publications.css';
+
 export default function Publications() {
+  const { status, items, retry } = usePublications(50);
+  const [featured, ...others] = items;
 
+  return (
+    <div className="publications">
+      <PageMeta
+        title="Publications"
+        description="Actualités, informations de santé et annonces du laboratoire SinaLab."
+      />
+      <PageHeader
+        eyebrow="Actualités"
+        title="Publications"
+        intro="Actualités du laboratoire, conseils de santé et informations pratiques."
+      />
 
-  
-const [publi,setPubli] = useState(null);
-const [lastpub,setLastpub] = useState([])
-useEffect(() => {
-  fetch(`${API_URL}/api-pub`)
-    .then(response => response.json())
-    .then(data => {
-      
-       
-    setPubli(data)
-    for(let pub of data.splice(8,data.length)){
-      lastpub.push(pub)
-    }
-    setLastpub(lastpub)
+      <div className="container page-section">
+        {status === 'loading' && <PublicationSkeletons count={6} />}
 
-    
-    })
-    .catch(error => console.error(error));
+        {status === 'error' && (
+          <StateMessage
+            tone="error"
+            title="Les publications sont momentanément indisponibles."
+            action={
+              <button type="button" className="btn btn--secondary btn--small" onClick={retry}>
+                <Icon name="refresh" size={18} />
+                Réessayer
+              </button>
+            }
+          >
+            <p>Le service des actualités ne répond pas. Réessayez dans quelques instants.</p>
+          </StateMessage>
+        )}
 
-    
-}, []);
+        {status === 'ready' && items.length === 0 && (
+          <StateMessage icon="fileText" title="Aucune publication pour le moment.">
+            <p>Les actualités et conseils du laboratoire apparaîtront ici.</p>
+          </StateMessage>
+        )}
 
+        {status === 'ready' && featured && (
+          <>
+            <section className="publications__featured" aria-labelledby="publications-recente">
+              <h2 id="publications-recente" className="section-title section-title--small">
+                À la une
+              </h2>
+              <PublicationCard publication={featured} featured />
+            </section>
 
-
-console.log("lastpub",lastpub)
-console.log("publi",publi)
-return (
- 
- 
- /* <>
-    {publi?
-    publi.map((pub)=>{
-      return(pub.content)
-    }):<h2>Loading ...</h2>}
-    </>*/
-    
-    <>
-    <Nav />
-    <Backpub name="Publications"/>
-
-    <div className='Pubs'>
-      {console.log(publi)}
-       {publi && publi.length != 0   ?
-       
-(<>
-       <div className='main-pubs'>
-        
-       <div className='meduim-pubs'>
-           {publi[1] ?
-           <>
-          <div className='meduim-pub'>
-               <img alt='' src={publi[1].img}/>
-               <h2>{publi[1].title}</h2>
-               <p>{publi[1].content}</p>
-           </div>
-            </>:<></>}
-
-           {publi[2]?
-           <>
-           <div className='meduim-pub'>
-               <img alt='' src={publi[2].img}/>
-               <h2>{publi[2].title}</h2>
-               <p>{publi[2].content} </p>
-           </div>
-           </>:<></>
-           }
-
-           
-       </div>
-       {publi[0]?
-       <>
-       <div className='big-pubs'>
-           <img alt='' src={publi[0].img}/>
-           <h2>{publi[0].title}</h2>
-           <p>{publi[0].content}</p>
-       </div>
-       </>:<></>
-       }
- <div className='small-pubs'>
-       {publi[3]?
-       <>
-      
-           <div className='small-pub'>
-               <h2>{publi[3].title}</h2>
-               <p>{publi[3].content}</p>
-           </div>
-           </>:<></>
-           }
-
-
-           {publi[4]?
-           <div className='small-pub'>
-           <h2>{publi[4].title}</h2>
-               <p>{publi[4].content}</p>
-           </div>:<></>
-           }
-           {publi[5]?
-           <div className='small-pub'>
-           <h2>{publi[5].title}</h2>
-            <p>{publi[5].content}</p>
-           </div>:<></>
-           }
-          {publi[6]?
-           <div className='small-pub'>
-           <h2>{publi[6].title}</h2>
-            <p>{publi[6].content}</p>
-           </div>:<></>
-           }
-
-           {publi[7]?
-            <div className='small-pub'>
-           <h2>{publi[7].title}</h2>
-               <p>{publi[7].content}</p>
-           </div>:<></>
-           }
-       </div>
-   </div>
-
-   <h3 className='all-pubs'>TOUTES LES PUBLICATIONS</h3>
-      <div className='con-all-pubs-con'>
-      <div className='all-pubs-con'>
+            {others.length > 0 && (
+              <section className="publications__all" aria-labelledby="publications-precedentes">
+                <h2 id="publications-precedentes" className="section-title section-title--small">
+                  Publications précédentes
+                </h2>
+                <ul className="card-grid card-grid--3">
+                  {others.map((publication) => (
+                    <li key={publication._id}>
+                      <PublicationCard publication={publication} />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            )}
+          </>
+        )}
       </div>
-      </div>
-
-      {lastpub.map((pub)=>{
-         console.log(pub.content)
-      return(
-       
-      <>
-        <Pubcon pub={pub} />    
-      </>
-      
-      )
-    })}
-    <Footer />
-    
-</>)
-    
-      :<h2>searching for pubs ...</h2>}
     </div>
-    </>
-    
-    
-  )
+  );
 }

@@ -1,159 +1,213 @@
-import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Scrollbar } from "swiper/modules";
-import React ,{useState,useEffect}from "react";
-import Backconnaitre from "../components/Backconnaitre";
-import imgconnaitre1 from "../images/connaitre1.svg";
-import imgconnaitre2 from "../images/con-back2.jpg";
-import Nav from "../components/Nav";
-import Footer from "../components/Footer"
-import "./Connaitre.css";
-// import maps from '../images/maps.svg'
+import { Link } from 'react-router-dom';
+import PageHeader from '../components/PageHeader';
+import PageMeta from '../components/PageMeta';
+import laboratoireImage from '../assets/laboratoire.webp';
+import { siteInfo } from '../content/siteInfo';
+import Icon from '../components/Icon';
+import Reveal from '../components/Reveal';
+import '../styles/connaitre.css';
+
+const ENGAGEMENTS = [
+  {
+    icon: 'shield',
+    titre: 'Des résultats validés par un biologiste',
+    texte: "Chaque résultat est contrôlé et validé par un biologiste avant d'être transmis.",
+  },
+  {
+    icon: 'lock',
+    titre: 'La confidentialité de vos données',
+    texte: "Vos résultats ne sont accessibles qu'à vous et aux médecins que vous désignez.",
+  },
+  {
+    icon: 'clock',
+    titre: 'Des délais annoncés',
+    texte: 'Le délai de rendu de chaque analyse est indiqué dans notre catalogue.',
+  },
+  {
+    icon: 'user',
+    titre: 'Un accueil pour tous',
+    texte: 'Enfants, personnes âgées et personnes à mobilité réduite sont accueillis au laboratoire ou à domicile.',
+  },
+];
+
+// Index of today's row in siteInfo.hours (Saturday first), to highlight it.
+const TODAY_INDEX = (new Date().getDay() + 1) % 7;
+
 export default function Connaitre() {
-  const [width, setWidth]   = useState(window.innerWidth);
-  const updateDimensions = () => {
-      setWidth(window.innerWidth);
-    
-  }
-  useEffect(() => {
-      window.addEventListener("resize", updateDimensions);
-      return () => window.removeEventListener("resize", updateDimensions);
-  }, []);
+  const { contact, map } = siteInfo;
+
   return (
-    <div>
-      <Nav />
-      <Backconnaitre />
-      <div className="about-lab">
-        <h2 className="about-lab-title">
-          {" "}
-          LABORATOIRE D’ANALYSES MEDICALES IBEN SINA{" "}
-        </h2>
-        <div className="about-connaitre">
-          <div className="about-con-txt">
+    <div className="connaitre">
+      <PageMeta
+        title="Nous connaître"
+        description="Présentation du laboratoire SinaLab, nos engagements, nos horaires d'ouverture et le plan d'accès."
+      />
+      <PageHeader
+        eyebrow="Le laboratoire"
+        title="Nous connaître"
+        intro="Une équipe de biologistes, de techniciens et de préleveurs au service de votre santé, au laboratoire comme à domicile."
+      />
+
+      <section className="page-section" aria-labelledby="presentation-title">
+        <div className="container presentation">
+          <div className="presentation__text">
+            <p className="eyebrow">Qui sommes-nous ?</p>
+            <h2 id="presentation-title" className="section-title">
+              {siteInfo.fullName}
+            </h2>
             <p>
-              Lorem Ipsum is simply dummy text of the printing and typesetting
-              industry. Lorem Ipsum has been the industry's standard dummy text
-              ever since the 1500s, when an unknown printer took a galley of
-              type and scrambled it to make a type specimen book. It has
-              survived not only five centuries, but also the leap into
-              electronic typesetting, remaining essentially unchanged.only five
-              crem Ipsum has been the industry's standard dummy text ever
-              gfbnthn ghhh tgntnhhgnfgnhndgt tgb tg htbrtgdb hgrhhtrhLorem Ipsum
-              is simply dummy text of the printing and typesetting industry.
-              Lorem Ipsum has been the industry's standard dummy text ever since
-              the 1500s, when an unknown printer took a galley of type and
-              scrambled it to make a type specimen book. It has survived not
-              only five centuries, but also the leap into electronic
-              typesetting, remaining essentially unchanged.only five crem Ipsum
-              has been the industry's standard dummy text ever gfbnthn ghhh
-              tgntnhhgnfgnhndgt tgb tg htbrtgdb hgrhhtrhLorem Ipsum is{" "}
+              SinaLab réalise les analyses de biologie médicale courantes et spécialisées : biochimie, hématologie,
+              immunologie, hormonologie et microbiologie.
+            </p>
+            <p>
+              Notre équipe de biologistes et de techniciens vous accueille sans rendez-vous pour les prélèvements du
+              matin, et sur rendez-vous pour les prélèvements à domicile.
+            </p>
+            <p>
+              Les résultats sont validés par un biologiste puis mis à disposition dans votre espace patient sécurisé,
+              consultable par vous et par votre médecin traitant.
             </p>
           </div>
-          <div className="about-con-img">
-            <img alt="" src={imgconnaitre1} />
-            <img alt="" src={imgconnaitre2}  className="back-con-2"/>
+          <Reveal className="presentation__media">
+            <img
+              className="presentation__image"
+              src={laboratoireImage}
+              alt="Paillasse du laboratoire avec une série de pipettes"
+              width="1000"
+              height="750"
+              loading="lazy"
+              decoding="async"
+            />
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="page-section page-section--tint engagements" aria-labelledby="engagements-title">
+        <div className="container">
+          <div className="section-heading">
+            <p className="eyebrow">Qualité</p>
+            <h2 id="engagements-title" className="section-title">
+              Nos engagements
+            </h2>
+          </div>
+          <Reveal as="ul" className="card-grid card-grid--4">
+            {ENGAGEMENTS.map((engagement) => (
+              <li key={engagement.titre} className="card">
+                <span className="icon-badge">
+                  <Icon name={engagement.icon} />
+                </span>
+                <h3 className="card__title">{engagement.titre}</h3>
+                <p className="card__text">{engagement.texte}</p>
+              </li>
+            ))}
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="page-section" aria-labelledby="horaires-title">
+        <div className="container hours">
+          <div className="hours__intro">
+            <p className="eyebrow">Horaires</p>
+            <h2 id="horaires-title" className="section-title">
+              Horaires d'ouverture
+            </h2>
+            <p className="hours-note">
+              <Icon name="droplet" size={20} />
+              <span>{siteInfo.fastingNote}</span>
+            </p>
+            <p className="hours-note">
+              <Icon name="home" size={20} />
+              <span>{siteInfo.homeVisitNote}</span>
+            </p>
+          </div>
+          <div className="card hours__card">
+            <table className="hours-table">
+              <caption className="visually-hidden">Horaires d'ouverture du laboratoire</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Jour</th>
+                  <th scope="col">Horaires</th>
+                </tr>
+              </thead>
+              <tbody>
+                {siteInfo.hours.map((row, index) => {
+                  const today = index === TODAY_INDEX;
+                  const classes = ['hours-table__row'];
+                  if (row.ferme) classes.push('hours-table__row--closed');
+                  if (today) classes.push('hours-table__row--today');
+                  return (
+                    <tr key={row.jour} className={classes.join(' ')} aria-current={today ? 'date' : undefined}>
+                      <th scope="row">
+                        {row.jour}
+                        {today && <span className="badge badge--tint hours-table__today">Aujourd'hui</span>}
+                      </th>
+                      <td>{row.horaires}</td>
+                    </tr>
+                  );
+                })}
+              </tbody>
+            </table>
           </div>
         </div>
-      </div>
-      <div>
-        <h2 className="time-work-con-title">
-          QUAND VENIR AU LABORATOIRE IBEN SINA ?
-        </h2>
-        <div className="time-work-container">
-          <Swiper
-          modules={[Navigation, Scrollbar]}
-          navigation
-          scrollbar={{draggable:true}}
-          slidesPerView={width>1400?6:width>1200?5:width>900?4:width>700?3:width>400?2:1}
-          spaceBetween={40}
-          
-          >
-            <SwiperSlide >
-              <div className="time-work-box">
-              <p className="day-work">Demeanche</p>
-              <p className="time-txt-top">De 7h30 - 12h30</p>
-              <p className="time-txt">De 13h30 - 16h30</p>
-              </div>
-            </SwiperSlide>
-            <SwiperSlide>
-              <div className="time-work-box">
-              <p className="day-work">Demeanche</p>
-              <p className="time-txt-top">De 7h30 - 12h30</p>
-              <p className="time-txt">De 13h30 - 16h30</p>
-              </div>
-            </SwiperSlide>
-            <SwiperSlide>
-              <div className="time-work-box">
-              <p className="day-work">Demeanche</p>
-              <p className="time-txt-top">De 7h30 - 12h30</p>
-              <p className="time-txt">De 13h30 - 16h30</p>
-              </div>
-            </SwiperSlide>
-            <SwiperSlide>
-              <div className="time-work-box">
-              <p className="day-work">Demeanche</p>
-              <p className="time-txt-top">De 7h30 - 12h30</p>
-              <p className="time-txt">De 13h30 - 16h30</p>
-              </div>
-            </SwiperSlide>
-            <SwiperSlide>
-              <div className="time-work-box">
-              <p className="day-work">Demeanche</p>
-              <p className="time-txt-top">De 7h30 - 12h30</p>
-              <p className="time-txt">De 13h30 - 16h30</p>
-              </div>
-            </SwiperSlide>
-            <SwiperSlide>
-              <div className="time-work-box">
-              <p className="day-work">Demeanche</p>
-              <p className="time-txt-top">De 7h30 - 12h30</p>
-              <p className="time-txt">De 13h30 - 16h30</p>
-              </div>
-            </SwiperSlide>
-          </Swiper>
-          
-          
-        </div>
-        <div className="about-lab">
-          <h2 className="about-lab-title">
-            {" "}
-            LABORATOIRE D’ANALYSES MEDICALES IBEN SINA{" "}
-          </h2>
-          <div className="about-connaitre">
-            <div className="about-con-txt">
-              <p>
-                Lorem Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has been the industry's standard dummy
-                text ever since the 1500s, when an unknown printer took a galley
-                of type and scrambled it to make a type specimen book. It has
-                survived not only five centuries, but also the leap into
-                electronic typesetting, remaining essentially unchanged.only
-                five crem Ipsum has been the industry's standard dummy text ever
-                gfbnthn ghhh tgntnhhgnfgnhndgt tgb tg htbrtgdb hgrhhtrhLorem
-                Ipsum is simply dummy text of the printing and typesetting
-                industry. Lorem Ipsum has been the industry's standard dummy
-                text ever since the 1500s, when an unknown printer took a galley
-                of type and scrambled it to make a type specimen book. It has
-                survived not only five centuries, but also the leap into
-                electronic typesetting, remaining essentially unchanged.only
-                five crem Ipsum has been the industry's standard dummy text ever
-                gfbnthn ghhh tgntnhhgnfgnhndgt tgb tg htbrtgdb hgrhhtrhLorem
-                Ipsum is{" "}
-              </p>
-            </div>
-            <div className="about-con-img">
-              <img alt="" src={imgconnaitre1} />
-              <img alt="" src={imgconnaitre2}  className="back-con-2"/>
+      </section>
+
+      <section id="acces" className="page-section page-section--tint access" aria-labelledby="acces-title">
+        <div className="container access__inner">
+          <div className="access__info">
+            <p className="eyebrow">Accès</p>
+            <h2 id="acces-title" className="section-title">
+              Où nous trouver ?
+            </h2>
+            <ul className="access__list">
+              <li>
+                <Icon name="mapPin" size={22} />
+                <span>
+                  <strong>Adresse</strong>
+                  {contact.address}
+                </span>
+              </li>
+              <li>
+                <Icon name="phone" size={22} />
+                <span>
+                  <strong>Téléphone</strong>
+                  {contact.phone}
+                </span>
+              </li>
+              <li>
+                <Icon name="mail" size={22} />
+                <span>
+                  <strong>E-mail</strong>
+                  <a href={`mailto:${contact.email}`}>{contact.email}</a>
+                </span>
+              </li>
+            </ul>
+            <p className="access__note">
+              La carte montre le centre d'Alger à titre d'illustration : SinaLab est un laboratoire fictif.
+            </p>
+            <div className="access__actions">
+              <Link className="btn btn--primary" to="/reservation">
+                <Icon name="calendar" size={18} />
+                Demander un rendez-vous
+              </Link>
+              <a className="btn btn--secondary" href={map.linkUrl} target="_blank" rel="noopener noreferrer">
+                Ouvrir dans OpenStreetMap
+                <Icon name="externalLink" size={18} />
+                <span className="visually-hidden"> (nouvel onglet)</span>
+              </a>
             </div>
           </div>
+          <div className="access__map">
+            <iframe
+              title="Carte du centre d'Alger (OpenStreetMap)"
+              src={map.embedUrl}
+              width="600"
+              height="450"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+            />
+          </div>
         </div>
-        <h2 className="about-lab-title-maps">OU TROUVER LE LABORATOIRE IBEN  SINA ?</h2>
-        <div className="con-maps">
-            <p> suivez l’itinéraire indiqué sur la carte pour arriver au laboratoires d’analyses médicales iben sina et profiter de nos services </p>
-            <iframe src="https://www.google.com/maps/embed?pb=!1m14!1m8!1m3!1d25855.480828549822!2d5.921296723806055!3d35.635434714962976!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x12f4707cb9c209fb%3A0xb010f15a345fbe68!2sDetective%20Ibn%20Sina%20Medical%20Labs!5e0!3m2!1sen!2sdz!4v1682969214980!5m2!1sen!2sdz" width="600" height="450" style={{border:"0"}} allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"  />
-            
-        </div>
-        <Footer />
-      </div>
+      </section>
     </div>
   );
 }

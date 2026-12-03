@@ -1,27 +1,27 @@
-import React from 'react'
-import Back from '../components/Back'
-import Circles from '../components/Circles'
-import Conseil from '../components/Conseil'
-import Espaceanalyses from '../components/Espaceanalyses'
-import Espacepatient from '../components/Espacepatient'
-import Espacepublication from '../components/Espacepublication'
-import Footer from '../components/Footer'
-import Nav from '../components/Nav'
-import Resarvation from '../components/Resarvation'
+import PageMeta from '../components/PageMeta';
+import ConseilDuJour from '../components/home/ConseilDuJour';
+import ContactSection from '../components/home/ContactSection';
+import Espaces from '../components/home/Espaces';
+import Hero from '../components/home/Hero';
+import LatestPublications from '../components/home/LatestPublications';
+import QuickAccess from '../components/home/QuickAccess';
+import ReservationCards from '../components/home/ReservationCards';
+import Specialites from '../components/home/Specialites';
+import { siteInfo } from '../content/siteInfo';
+import '../styles/home.css';
 
 export default function Home() {
   return (
-    <div className='home'>
-      <Nav />
-      <Back />
-      <Circles />
-      <Espacepatient  name="Espace patient" id="contianer-patient"/>
-      <Resarvation />
-      <Espacepatient name="Espace Prefessional" id="contianer-professional"/>
-      <Espaceanalyses />
-      <Espacepublication />
-      <Conseil />
-      <Footer />
+    <div className="home">
+      <PageMeta description={siteInfo.description} />
+      <Hero />
+      <QuickAccess />
+      <Espaces />
+      <ReservationCards />
+      <Specialites />
+      <LatestPublications />
+      <ConseilDuJour />
+      <ContactSection />
     </div>
-  )
+  );
 }

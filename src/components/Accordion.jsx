@@ -1,41 +1,48 @@
-import React from "react";
-import "./Accordion.css";
-import Accordionitem from "./Accordionitem";
-const data = [
-  {
-    question: "What do you mean by Accordion?",
-    answer:
-      "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Natus nobis ut perspiciatis minima quidem nisi, obcaecati, delectus consequatur fuga nostrum iusto ipsam ducimus quibusdam possimus. Maiores non enim numquam voluptatem?",
-    match: false,
-  },
-  {
-    question: "What do you mean by Accordion?",
-    answer:
-      "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Natus nobis ut perspiciatis minima quidem nisi, obcaecati, delectus consequatur fuga nostrum iusto ipsam ducimus quibusdam possimus. Maiores non enim numquam voluptatem?",
-    match: false,
-  },
-  {
-    question: "What do you mean by Accordion?",
-    answer:
-      "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Natus nobis ut perspiciatis minima quidem nisi, obcaecati, delectus consequatur fuga nostrum iusto ipsam ducimus quibusdam possimus. Maiores non enim numquam voluptatem?",
-    match: false,
-  },
-  {
-    question: "What do you mean by Accordion?",
-    answer:
-      "Lorem ipsum, dolor sit amet consectetur adipisicing elit. Natus nobis ut perspiciatis minima quidem nisi, obcaecati, delectus consequatur fuga nostrum iusto ipsam ducimus quibusdam possimus. Maiores non enim numquam voluptatem?",
-    match: false,
-  },
-].map((ques) => ({ ...ques, id: Math.random() }));
+import { useState } from 'react';
 
-export default function Accordion() {
+/**
+ * Accessible accordion: each header is a <button aria-expanded> inside a heading,
+ * each panel a labelled region. Open/closed state is local to each item.
+ *
+ * @param {{ id: string, title: string, content: React.ReactNode }[]} items
+ * @param {string} idPrefix  makes the generated ids unique on the page
+ * @param {2|3|4} headingLevel
+ */
+export default function Accordion({ items, idPrefix, headingLevel = 3 }) {
+  const Heading = `h${headingLevel}`;
   return (
-    <div className="body-accordion">
-      <h2>A PROPOS DE MON PRELEVEMENT </h2>
-      <div className="accordion">
-        {data.map((item) => (
-          <Accordionitem item={item} key={item.id} />
-        ))}
+    <div className="accordion">
+      {items.map((item) => (
+        <AccordionItem key={item.id} id={`${idPrefix}-${item.id}`} title={item.title} Heading={Heading}>
+          {item.content}
+        </AccordionItem>
+      ))}
+    </div>
+  );
+}
+
+function AccordionItem({ id, title, Heading, children }) {
+  const [open, setOpen] = useState(false);
+  const buttonId = `${id}-bouton`;
+  const panelId = `${id}-panneau`;
+
+  return (
+    <div className={open ? 'accordion__item accordion__item--open' : 'accordion__item'}>
+      <Heading className="accordion__heading">
+        <button
+          type="button"
+          id={buttonId}
+          className="accordion__button"
+          aria-expanded={open}
+          aria-controls={panelId}
+          onClick={() => setOpen((value) => !value)}
+        >
+          <span className="accordion__title">{title}</span>
+          <span className="accordion__icon" aria-hidden="true" />
+        </button>
+      </Heading>
+      <div id={panelId} role="region" aria-labelledby={buttonId} className="accordion__panel" hidden={!open}>
+        {children}
       </div>
     </div>
   );
