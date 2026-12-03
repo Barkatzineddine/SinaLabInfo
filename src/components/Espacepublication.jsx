@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import React from 'react'
 import AOS from 'aos'
 import Pub from './Pub'
@@ -18,7 +19,7 @@ var i=0;
 
 
 
-  fetch('http://localhost:8000/api-pub')
+  fetch(`${API_URL}/api-pub`)
     .then(response => response.json())
     .then(data => {
       

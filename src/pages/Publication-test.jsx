@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import React from "react";
 import Backpub from "../components/Backpub";
 import Nav from "../components/Nav";
@@ -16,7 +17,7 @@ export default function PublicationTest() {
   console.log("id :",id)
   
   useEffect(() => {
-    fetch(`http://localhost:8000/api-pub/${id}`)
+    fetch(`${API_URL}/api-pub/${id}`)
       .then(response => response.json())
       .then(data => {
         
@@ -26,7 +27,7 @@ export default function PublicationTest() {
       })
       .catch(error => console.error(error));
 
-      fetch(`http://localhost:8000/api-pub`)
+      fetch(`${API_URL}/api-pub`)
       .then(response => response.json())
       .then(data => {
         
@@ -66,7 +67,7 @@ export default function PublicationTest() {
           </div>:<></>}
 
           {publi?<>
-          <img alt="" src={"http://" + publi.img} className="pub-img2" />
+          <img alt="" src={publi.img} className="pub-img2" />
           <p className="pub-text2">
            {publi.description}
           </p>
@@ -79,7 +80,7 @@ export default function PublicationTest() {
             <div className="meduim-pub">
               {publications[0]?
               <>
-              <img alt="" src={"http://"+publications[0].img} />
+              <img alt="" src={publications[0].img} />
               <h2>
                {publications[0].title}
               </h2>
@@ -90,7 +91,7 @@ export default function PublicationTest() {
             <div className="meduim-pub">
             {publications[1]?
               <>
-              <img alt="" src={"http://"+publications[1].img} />
+              <img alt="" src={publications[1].img} />
               <h2>
                {publications[1].title}
               </h2>
@@ -101,7 +102,7 @@ export default function PublicationTest() {
             <div className="meduim-pub">
             {publications[2]?
               <>
-              <img alt="" src={"http://"+publications[2].img} />
+              <img alt="" src={publications[2].img} />
               <h2>
                {publications[2].title}
               </h2>
@@ -112,7 +113,7 @@ export default function PublicationTest() {
             <div className="meduim-pub">
             {publications[3]?
               <>
-              <img alt="" src={"http://"+publications[3].img} />
+              <img alt="" src={publications[3].img} />
               <h2>
                {publications[3].title}
               </h2>

@@ -1,5 +1,5 @@
 import { Swiper, SwiperSlide } from "swiper/react";
-import { Navigation, Scrollbar } from "swiper";
+import { Navigation, Scrollbar } from "swiper/modules";
 import React ,{useState,useEffect}from "react";
 import Backconnaitre from "../components/Backconnaitre";
 import imgconnaitre1 from "../images/connaitre1.svg";

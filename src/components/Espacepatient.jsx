@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import React, {useEffect} from 'react'
 import AOS from 'aos'
 import "aos/dist/aos.css"
@@ -32,7 +33,7 @@ export default function Espacepatient({name,id}) {
                <a href="/catalogue"> <button>Catalogue des analyses</button></a>
                 <span>
                    <a href="/faq"> <button className='faq-btn'>FAQ</button></a>
-                    <a href='http://localhost:8000/'><button className='res-btn'>Resultats</button></a>
+                    <a href={`${API_URL}/`}><button className='res-btn'>Resultats</button></a>
                 </span>
             </div>
         </div>

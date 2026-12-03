@@ -5,7 +5,7 @@ export default function Pubcon({pub}) {
   return (
     <div className='pub-container-info'>
         <div className='img-pub-container-info'>
-            <img alt='' src={pub.img?'http://'+pub.img:meduim}/>
+            <img alt='' src={pub.img?pub.img:meduim}/>
         </div>
         <div className='text-pub-container-info'>
             <h3>{pub.title}</h3>

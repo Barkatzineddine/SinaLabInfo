@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import React, { useState,useEffect } from 'react'
 import './Publications.css'
 import Backpub from '../components/Backpub'
@@ -5,7 +6,6 @@ import Nav from '../components/Nav'
 import Mainpubs from '../components/Mainpubs'
 import Pubcon from '../components/Pubcon'
 import Footer from '../components/Footer'
-import { json } from 'react-router-dom'
 export default function Publications() {
 
 
@@ -13,7 +13,7 @@ export default function Publications() {
 const [publi,setPubli] = useState(null);
 const [lastpub,setLastpub] = useState([])
 useEffect(() => {
-  fetch('http://localhost:8000/api-pub')
+  fetch(`${API_URL}/api-pub`)
     .then(response => response.json())
     .then(data => {
       
@@ -60,7 +60,7 @@ return (
            {publi[1] ?
            <>
           <div className='meduim-pub'>
-               <img alt='' src={'http://'+publi[1].img}/>
+               <img alt='' src={publi[1].img}/>
                <h2>{publi[1].title}</h2>
                <p>{publi[1].content}</p>
            </div>
@@ -69,7 +69,7 @@ return (
            {publi[2]?
            <>
            <div className='meduim-pub'>
-               <img alt='' src={'http://'+publi[2].img}/>
+               <img alt='' src={publi[2].img}/>
                <h2>{publi[2].title}</h2>
                <p>{publi[2].content} </p>
            </div>
@@ -81,7 +81,7 @@ return (
        {publi[0]?
        <>
        <div className='big-pubs'>
-           <img alt='' src={'http://'+publi[0].img}/>
+           <img alt='' src={publi[0].img}/>
            <h2>{publi[0].title}</h2>
            <p>{publi[0].content}</p>
        </div>

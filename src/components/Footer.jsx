@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import React from "react";
 import "./Footer.css";
 import insta from '../images/insta.svg'
@@ -24,7 +25,7 @@ export default function Footer() {
            
           </div>
         </div>
-        <form action="http://localhost:8000/feedBack" method="POST">
+        <form action={`${API_URL}/feedBack`} method="POST">
          
           <div className="input-box">
             <input type="text" required placeholder="Enter your name" name="name"></input>

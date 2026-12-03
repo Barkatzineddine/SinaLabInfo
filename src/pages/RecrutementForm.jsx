@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import React from 'react'
 import './RecrutementForm.css'
 import Nav from '../components/Nav';
@@ -7,7 +8,7 @@ export default function RecrutementForm() {
     <div className='rec-form-page'>
         <Nav/>
         <h2 className='title-rec-form'>Formulaire de recrutement</h2>
-    <form action="http://localhost:8000/recrutement" method="POST" enctype="multipart/form-data" className="recruitment-form" >
+    <form action={`${API_URL}/recrutement`} method="POST" enctype="multipart/form-data" className="recruitment-form" >
     <label htmlFor="name">Name</label>
     <input type="text" id="name" name="name"  />
 

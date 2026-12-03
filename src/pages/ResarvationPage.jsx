@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import React from "react";
 import "./ResarvationPage.css";
 import Nav from "../components/Nav";
@@ -20,7 +21,7 @@ export default function ResarvationPage() {
           </p>
         </div>
         <div>
-        <form action="http://localhost:8000/reservation" className="form-res" method="POST">
+        <form action={`${API_URL}/reservation`} className="form-res" method="POST">
          
          <div className="input-box-res">
            <input type="text" required placeholder="Enter your name" name="name"></input>

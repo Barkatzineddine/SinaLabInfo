@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import React, { useState } from "react";
 import { NavLink } from "react-router-dom";
 import { Link } from "react-scroll"
@@ -47,7 +48,7 @@ export default function Nav() {
                 <NavLink to="/catalogue" style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}}><a >catalogue des analyses</a></NavLink>
                 </li>
                 <li>
-                  <a href="http://localhost:8000/results" >Résultats des analyses</a>
+                  <a href={`${API_URL}/results`} >Résultats des analyses</a>
                 </li>
                 <li>
                 <NavLink to="/faq" style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}}><a >Faq</a></NavLink>
@@ -67,7 +68,7 @@ export default function Nav() {
                   <NavLink to="/catalogue" style={({ isActive}) =>{return isActive ? {color:"#3E8DA8"}: {color:"black"}}}><a >catalogue des analyses</a></NavLink>
                 </li>
                 <li>
-                  <a href="http://localhost:8000/results">Résultats des analyses</a>
+                  <a href={`${API_URL}/results`}>Résultats des analyses</a>
                 </li>
               </ul>
             </li>

@@ -1,8 +1,8 @@
 import { Swiper, SwiperSlide } from "swiper/react";
 
 import React ,{useState,useEffect}from "react";
-import { Navigation, Pagination, Scrollbar, A11y } from "swiper";
-import 'swiper/swiper-bundle.min.css'
+import { Navigation, Pagination, Scrollbar, A11y } from "swiper/modules";
+import 'swiper/css/bundle'
 import "./Espaceanalyses.css";
 import bio from "../images/biochimie.svg";
 

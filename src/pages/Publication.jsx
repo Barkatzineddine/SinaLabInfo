@@ -1,3 +1,4 @@
+import { API_URL } from '../config';
 import React ,{ useState,useEffect }  from "react";
 import Backpub from "../components/Backpub";
 import Nav from "../components/Nav";
@@ -16,7 +17,7 @@ export default function Publication() {
   console.log("id :",id)
   
   useEffect(() => {
-    fetch(`http://localhost:8000/api-pub/${id}`)
+    fetch(`${API_URL}/api-pub/${id}`)
       .then(response => response.json())
       .then(data => {
         
@@ -30,7 +31,7 @@ export default function Publication() {
   }, []);
 
   useEffect(() => {
-    fetch(`http://localhost:8000/api-pub/`)
+    fetch(`${API_URL}/api-pub/`)
       .then(response => response.json())
       .then(data => {
         
@@ -72,7 +73,7 @@ export default function Publication() {
               </p>
             </div>
           </div>
-          <img alt="" src={'http://'+publi.img} className="pub-img2" />
+          <img alt="" src={publi.img} className="pub-img2" />
           <p className="pub-text2">
            {publi.description}
           </p>
